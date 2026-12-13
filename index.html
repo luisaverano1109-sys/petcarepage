@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PetCare: encuentra servicios para el cuidado de tu mascota.">
+  <title>PetCare | Cuidamos de quienes hacen tu vida más feliz</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="PetCare, ir al inicio"><span class="brand-icon">🐾</span><span>Pet<span>Care</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#proveedores">Proveedores</a>
+      <a href="#mis-solicitudes">Mis solicitudes</a>
+    </nav>
+    <div class="header-actions"><button class="btn btn-outline" id="loginOpen">Iniciar sesión</button><button class="btn btn-primary" id="registerOpen">Registrarme</button></div>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">EL CUIDADO QUE MERECE</span>
+        <h1>Encuentra el mejor cuidado para tu <span>mejor amigo.</span></h1>
+        <p>Conectamos a los propietarios de mascotas con proveedores de servicios para que encontrar ayuda sea más fácil, claro y confiable.</p>
+        <a class="btn btn-primary btn-large" href="#proveedores">Explorar proveedores <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Ilustración de un perro y un gato">
+        <div class="hero-emoji">🐶 🐱</div><div class="hero-note">Su bienestar es nuestra prioridad 💚</div>
+      </div>
+      <div class="search-panel">
+        <label>¿Qué servicio necesitas?
+          <select id="homeCategory"><option value="">Todas las categorías</option></select>
+        </label>
+        <label>Ubicación
+          <input id="homeLocation" type="search" placeholder="Ej. Cúcuta">
+        </label>
+        <button class="btn btn-primary" id="homeSearch">Buscar servicios</button>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="section-heading"><div><span class="eyebrow">EXPLORA</span><h2>Nuestros servicios</h2><p>Selecciona una categoría para encontrar opciones.</p></div></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section soft-section" id="proveedores">
+      <div class="section-heading"><div><span class="eyebrow">ENCUENTRA AYUDA</span><h2>Proveedores disponibles</h2><p>Consulta información y elige el servicio que mejor se adapte a tu mascota.</p></div></div>
+      <div class="filter-bar">
+        <label class="grow">Buscar proveedor<input id="searchName" type="search" placeholder="Nombre del establecimiento"></label>
+        <label>Categoría<select id="filterCategory"><option value="">Todas</option></select></label>
+        <label>Ubicación<input id="filterLocation" type="search" placeholder="Ciudad o zona"></label>
+        <button class="btn btn-primary" id="applyFilters">Aplicar filtros</button>
+        <button class="btn btn-outline" id="clearFilters">Limpiar</button>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="provider-grid" id="providerGrid"></div>
+      <p class="empty-state hidden" id="noProviders">No encontramos proveedores con esos criterios. Prueba modificando los filtros.</p>
+    </section>
+
+    <section class="section" id="mis-solicitudes">
+      <div class="section-heading"><div><span class="eyebrow">SEGUIMIENTO</span><h2>Mis solicitudes</h2><p>Consulta las solicitudes registradas en este navegador.</p></div><button class="btn btn-outline" id="exportRequests">Exportar solicitudes</button></div>
+      <div class="request-list" id="requestList"></div>
+    </section>
+    <section class="cta section"><div><h2>El bienestar de tu mascota comienza aquí.</h2><p>Explora opciones y encuentra el servicio que necesitas.</p></div><a href="#proveedores" class="btn btn-light">Buscar proveedor</a></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-footer" href="#inicio">🐾 PetCare</a><p>Cuidamos de quienes hacen tu vida más feliz.</p><small>Prototipo funcional académico · Los proveedores y datos son demostrativos.</small></footer>
+
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Cerrar">×</button></form>
+    <div id="authContent"></div>
+  </dialog>
+  <dialog id="providerDialog" class="modal modal-wide">
+    <form method="dialog" class="modal-close"><button aria-label="Cerrar">×</button></form>
+    <div id="providerDetail"></div>
+  </dialog>
+  <dialog id="requestDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Cerrar">×</button></form>
+    <div id="requestContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
